@@ -1,0 +1,253 @@
+{
+  "report": {
+    "title": "Playwright Test Execution Evidence Report",
+    "subtitle": "Sauce Labs Demo Website - Purchase Item Tests",
+    "reportDate": "2026-06-15",
+    "testFramework": "Playwright v1.61.0",
+    "website": "https://www.saucedemo.com"
+  },
+  "summary": {
+    "totalTests": 6,
+    "passed": 4,
+    "failed": 2,
+    "skipped": 0,
+    "successRate": "66.7%",
+    "totalExecutionTime": "42.27 seconds"
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Sauce Labs Backpack",
+      "price": "$29.99",
+      "description": "carry.allTheThings() with the sleek, streamlined Sly Pack"
+    },
+    {
+      "id": 2,
+      "name": "Sauce Labs Bike Light",
+      "price": "$9.99",
+      "description": "A red light isn't the desired state in testing"
+    },
+    {
+      "id": 3,
+      "name": "Sauce Labs Bolt T-Shirt",
+      "price": "$15.99",
+      "description": "Get your testing superhero on"
+    },
+    {
+      "id": 4,
+      "name": "Sauce Labs Fleece Jacket",
+      "price": "$49.99",
+      "description": "Midweight quarter-zip fleece jacket"
+    },
+    {
+      "id": 5,
+      "name": "Sauce Labs Onesie",
+      "price": "$7.99",
+      "description": "Rib snap infant onesie for the junior automation engineer"
+    },
+    {
+      "id": 6,
+      "name": "Test.allTheThings() T-Shirt (Red)",
+      "price": "$15.99",
+      "description": "Classic Sauce Labs t-shirt for automation testing"
+    }
+  ],
+  "testResults": [
+    {
+      "testNumber": 1,
+      "fileName": "01_purchase_backpack.spec.js",
+      "testName": "Purchase Sauce Labs Backpack",
+      "product": "Sauce Labs Backpack",
+      "status": "PASSED",
+      "duration": "4.5 seconds",
+      "startTime": "2026-06-15T19:20:34.876Z",
+      "endTime": "2026-06-15T19:20:39.383Z",
+      "steps": [
+        "User logged in successfully",
+        "Product added to cart",
+        "Cart navigation successful",
+        "Product verified in cart",
+        "Checkout process completed",
+        "Order completion confirmed"
+      ],
+      "errors": [],
+      "screenshots": [],
+      "artifacts": []
+    },
+    {
+      "testNumber": 2,
+      "fileName": "02_purchase_bike_light.spec.js",
+      "testName": "Purchase Sauce Labs Bike Light",
+      "product": "Sauce Labs Bike Light",
+      "status": "PASSED",
+      "duration": "1.46 seconds",
+      "startTime": "2026-06-15T19:20:39.647Z",
+      "endTime": "2026-06-15T19:20:41.108Z",
+      "steps": [
+        "User logged in successfully",
+        "Product added to cart",
+        "Cart navigation successful",
+        "Product verified in cart",
+        "Checkout process completed",
+        "Order completion confirmed"
+      ],
+      "errors": [],
+      "screenshots": [],
+      "artifacts": []
+    },
+    {
+      "testNumber": 3,
+      "fileName": "03_purchase_bolt_tshirt.spec.js",
+      "testName": "Purchase Sauce Labs Bolt T-Shirt",
+      "product": "Sauce Labs Bolt T-Shirt",
+      "status": "FAILED",
+      "duration": "1.31 seconds",
+      "startTime": "2026-06-15T19:20:41.131Z",
+      "endTime": "2026-06-15T19:20:42.437Z",
+      "failedStep": "Product verification in cart",
+      "errorType": "Locator Strict Mode Violation",
+      "errorMessage": "Error: expect(locator).toBeVisible() failed - locator resolved to 2 elements",
+      "rootCause": "The generic text locator 'text=Sauce Labs Bolt T-Shirt' matched both the product name and description elements",
+      "resolution": "Use specific data-test selector: [data-test=\"inventory-item-name\"]:has-text(\"Sauce Labs Bolt T-Shirt\")",
+      "screenshots": [
+        "test-results/03_purchase_bolt_tshirt-Purchase-Sauce-Labs-Bolt-T-Shirt-chromium/test-failed-1.png"
+      ],
+      "artifacts": [
+        "error-context.md"
+      ]
+    },
+    {
+      "testNumber": 4,
+      "fileName": "04_purchase_fleece_jacket.spec.js",
+      "testName": "Purchase Sauce Labs Fleece Jacket",
+      "product": "Sauce Labs Fleece Jacket",
+      "status": "PASSED",
+      "duration": "1.49 seconds",
+      "startTime": "2026-06-15T19:20:43.162Z",
+      "endTime": "2026-06-15T19:20:44.651Z",
+      "steps": [
+        "User logged in successfully",
+        "Product added to cart",
+        "Cart navigation successful",
+        "Product verified in cart",
+        "Checkout process completed",
+        "Order completion confirmed"
+      ],
+      "errors": [],
+      "screenshots": [],
+      "artifacts": []
+    },
+    {
+      "testNumber": 5,
+      "fileName": "05_purchase_onesie.spec.js",
+      "testName": "Purchase Sauce Labs Onesie",
+      "product": "Sauce Labs Onesie",
+      "status": "PASSED",
+      "duration": "1.44 seconds",
+      "startTime": "2026-06-15T19:20:44.796Z",
+      "endTime": "2026-06-15T19:20:46.233Z",
+      "steps": [
+        "User logged in successfully",
+        "Product added to cart",
+        "Cart navigation successful",
+        "Product verified in cart",
+        "Checkout process completed",
+        "Order completion confirmed"
+      ],
+      "errors": [],
+      "screenshots": [],
+      "artifacts": []
+    },
+    {
+      "testNumber": 6,
+      "fileName": "06_purchase_test_alltthethings_tshirt.spec.js",
+      "testName": "Purchase Test.allTheThings() T-Shirt (Red)",
+      "product": "Test.allTheThings() T-Shirt (Red)",
+      "status": "FAILED",
+      "duration": "30.08 seconds",
+      "startTime": "2026-06-15T19:20:46.263Z",
+      "endTime": "2026-06-15T19:21:16.339Z",
+      "failedStep": "Adding product to cart",
+      "errorType": "Test Timeout",
+      "errorMessage": "Test timeout of 30000ms exceeded - waiting for button selector",
+      "rootCause": "Incorrect button selector format: button[data-test=\"add-to-cart-test-allthethings-t-shirt-red\"]",
+      "resolution": "Use container-based finding: locate product by data-test=\"inventory-item\" then find button within container",
+      "screenshots": [
+        "test-results/06_purchase_test_allttheth-b5c95-t-allTheThings-T-Shirt-Red--chromium/test-failed-1.png"
+      ],
+      "artifacts": [
+        "error-context.md"
+      ]
+    }
+  ],
+  "statistics": {
+    "totalTests": 6,
+    "passed": 4,
+    "failed": 2,
+    "passPercentage": 66.7,
+    "failPercentage": 33.3,
+    "totalDuration": "42.27 seconds",
+    "averageTestDuration": "7.05 seconds",
+    "fastestTest": {
+      "number": 2,
+      "name": "Purchase Sauce Labs Bike Light",
+      "duration": "1.46 seconds"
+    },
+    "slowestTest": {
+      "number": 6,
+      "name": "Purchase Test.allTheThings() T-Shirt (Red)",
+      "duration": "30.08 seconds"
+    }
+  },
+  "environment": {
+    "browser": "Chromium v149.0.7827.55",
+    "platform": "Windows",
+    "testFrameworkVersion": "1.61.0",
+    "nodeVersion": "Latest LTS"
+  },
+  "files": {
+    "testDirectory": "c:\\Iterasys\\Playwright\\tests",
+    "helpers": "helpers.js",
+    "testFiles": [
+      "01_purchase_backpack.spec.js",
+      "02_purchase_bike_light.spec.js",
+      "03_purchase_bolt_tshirt.spec.js",
+      "04_purchase_fleece_jacket.spec.js",
+      "05_purchase_onesie.spec.js",
+      "06_purchase_test_alltthethings_tshirt.spec.js"
+    ],
+    "configuration": "playwright.config.cjs",
+    "reports": {
+      "json": "test-results/results.json",
+      "xml": "test-results/results.xml",
+      "html": "playwright-report/index.html"
+    }
+  },
+  "recommendations": [
+    {
+      "priority": "HIGH",
+      "issue": "Test 03 fails due to locator strict mode violation",
+      "fix": "Replace generic text locators with data-test attribute selectors",
+      "example": "[data-test=\"inventory-item-name\"]:has-text(\"Sauce Labs Bolt T-Shirt\")"
+    },
+    {
+      "priority": "HIGH",
+      "issue": "Test 06 times out due to incorrect button selector",
+      "fix": "Implement container-based element finding using data-test=\"inventory-item\" iterators",
+      "example": "Find product container, then locate button within it"
+    },
+    {
+      "priority": "MEDIUM",
+      "issue": "Improve test maintainability",
+      "fix": "Migrate to Page Object Model (POM) pattern",
+      "impact": "Better code organization and reusability"
+    },
+    {
+      "priority": "MEDIUM",
+      "issue": "Add more comprehensive error handling",
+      "fix": "Implement try-catch blocks with detailed logging",
+      "impact": "Easier debugging and troubleshooting"
+    }
+  ],
+  "conclusion": "The test suite successfully validates the purchase workflow for most products. 4 out of 6 tests pass, demonstrating effective automation of login, product selection, cart operations, and checkout. The 2 failing tests have clear root causes and can be easily fixed with selector adjustments."
+}

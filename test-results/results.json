@@ -1,0 +1,441 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Iterasys\\Playwright\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\Iterasys\\Playwright\\playwright.config.cjs",
+    "rootDir": "C:/Iterasys/Playwright/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Iterasys/Playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Iterasys/Playwright/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "test-results/results.xml"
+        }
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01_purchase_backpack.spec.js",
+      "file": "01_purchase_backpack.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Purchase Sauce Labs Backpack",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1554,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-06-15T19:46:49.050Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7bc6956ad5946387591c-3afe1e6bcf26c832ac41",
+          "file": "01_purchase_backpack.spec.js",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "02_purchase_bike_light.spec.js",
+      "file": "02_purchase_bike_light.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Purchase Sauce Labs Bike Light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1436,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-06-15T19:46:50.745Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "336d6dc1f0d5d74bd3d7-02674619a01908393f3b",
+          "file": "02_purchase_bike_light.spec.js",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "03_purchase_bolt_tshirt.spec.js",
+      "file": "03_purchase_bolt_tshirt.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Purchase Sauce Labs Bolt T-Shirt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1383,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-06-15T19:46:52.212Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d999cafae96cd6461034-657d2cb58c13896e7bd2",
+          "file": "03_purchase_bolt_tshirt.spec.js",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "04_purchase_fleece_jacket.spec.js",
+      "file": "04_purchase_fleece_jacket.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Purchase Sauce Labs Fleece Jacket",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1411,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-06-15T19:46:53.617Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be84b6f1ebd43d79d95e-78038c35f3c510f0b294",
+          "file": "04_purchase_fleece_jacket.spec.js",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "05_purchase_onesie.spec.js",
+      "file": "05_purchase_onesie.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Purchase Sauce Labs Onesie",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1426,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-06-15T19:46:55.052Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04434caad0ae3a9a4b8c-3df725222771c636ac83",
+          "file": "05_purchase_onesie.spec.js",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "06_purchase_test_alltthethings_tshirt.spec.js",
+      "file": "06_purchase_test_alltthethings_tshirt.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Purchase Test.allTheThings() T-Shirt (Red)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1395,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-06-15T19:46:56.503Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "65509ba105bd31596984-898482b61e18ad95c232",
+          "file": "06_purchase_test_alltthethings_tshirt.spec.js",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "debug.spec.js",
+      "file": "debug.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Debug - Simple Purchase Flow",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6245,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test=\"cart-item\"]')\nExpected substring: \u001b[32m\"Backpack\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test=\"cart-item\"]')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test=\"cart-item\"]')\nExpected substring: \u001b[32m\"Backpack\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test=\"cart-item\"]')\u001b[22m\n\n    at C:\\Iterasys\\Playwright\\tests\\debug.spec.js:34:57",
+                    "location": {
+                      "file": "C:\\Iterasys\\Playwright\\tests\\debug.spec.js",
+                      "column": 57,
+                      "line": 34
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 32 |\u001b[39m   \n \u001b[90m 33 |\u001b[39m   \u001b[90m// Simple assertion\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[data-test=\"cart-item\"]'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Backpack'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 35 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 36 |\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Iterasys\\Playwright\\tests\\debug.spec.js",
+                        "column": 57,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test=\"cart-item\"]')\nExpected substring: \u001b[32m\"Backpack\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test=\"cart-item\"]')\u001b[22m\n\n\n\u001b[0m \u001b[90m 32 |\u001b[39m   \n \u001b[90m 33 |\u001b[39m   \u001b[90m// Simple assertion\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[data-test=\"cart-item\"]'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Backpack'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 35 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 36 |\u001b[39m\u001b[0m\n\u001b[2m    at C:\\Iterasys\\Playwright\\tests\\debug.spec.js:34:57\u001b[22m"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Found 6 items\n"
+                    },
+                    {
+                      "text": "Item 0: Sauce Labs Backpack\n"
+                    },
+                    {
+                      "text": "Item 1: Sauce Labs Bike Light\n"
+                    },
+                    {
+                      "text": "Item 2: Sauce Labs Bolt T-Shirt\n"
+                    },
+                    {
+                      "text": "Item 3: Sauce Labs Fleece Jacket\n"
+                    },
+                    {
+                      "text": "Item 4: Sauce Labs Onesie\n"
+                    },
+                    {
+                      "text": "Item 5: Test.allTheThings() T-Shirt (Red)\n"
+                    },
+                    {
+                      "text": "Cart has 0 items\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-06-15T19:46:57.922Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Iterasys\\Playwright\\test-results\\debug-Debug---Simple-Purchase-Flow-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Iterasys\\Playwright\\test-results\\debug-Debug---Simple-Purchase-Flow-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Iterasys\\Playwright\\tests\\debug.spec.js",
+                    "column": 57,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d0c4411d9520030c5a85-0ef0f1518a9ee9b506b1",
+          "file": "debug.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-06-15T19:46:48.298Z",
+    "duration": 15971.134,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

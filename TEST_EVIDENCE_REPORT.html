@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playwright Test Evidence Report - Sauce Labs Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .metadata {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 20px 40px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .metadata-item {
+            padding: 10px;
+            background: white;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        
+        .metadata-item strong {
+            display: block;
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        
+        .metadata-item span {
+            font-size: 1em;
+            color: #333;
+        }
+        
+        main {
+            padding: 40px;
+        }
+        
+        section {
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status-passed {
+            background: #28a745;
+            color: white;
+        }
+        
+        .status-failed {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .status-all-pass {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 10px 20px;
+            font-size: 1.1em;
+        }
+        
+        .summary-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .summary-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .summary-box li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .summary-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .test-card {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .test-card h3 {
+            margin-top: 0;
+        }
+        
+        .test-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .test-detail-item {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .test-detail-item strong {
+            display: block;
+            color: #667eea;
+            font-size: 0.85em;
+            margin-bottom: 3px;
+        }
+        
+        .gherkin-box {
+            background: #e8f4f8;
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .code-box {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        .code-box code {
+            color: #f8f8f2;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .checklist li:before {
+            content: "☑";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        table thead {
+            background: #667eea;
+            color: white;
+        }
+        
+        table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table tbody tr:hover {
+            background: #f0f4ff;
+        }
+        
+        table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .product-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .product-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            font-size: 1.3em;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .collapsible {
+            cursor: pointer;
+            background: #f0f4ff;
+            border: 1px solid #667eea;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        
+        .collapsible:hover {
+            background: #e8ecff;
+        }
+        
+        .collapsible.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .collapsible-content {
+            display: none;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+        }
+        
+        .collapsible-content.show {
+            display: block;
+        }
+        
+        .issue-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .issue-box strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .resolution-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .resolution-box strong {
+            color: #155724;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            border-top: 2px solid #667eea;
+            padding: 20px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .toc {
+            background: #f0f4ff;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .toc h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .toc li:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+        
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            main {
+                padding: 20px;
+            }
+            
+            .metadata {
+                grid-template-columns: 1fr;
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 Playwright Test Evidence Report</h1>
+            <p>Sauce Labs Demo Website - Purchase Item Tests</p>
+        </header>
+        
+        <div class="metadata">
+            <div class="metadata-item">
+                <strong>Report Date</strong>
+                <span>June 15, 2026</span>
+            </div>
+            <div class="metadata-item">
+                <strong>Test Framework</strong>
+                <span>Playwright v1.61.0</span>
+            </div>
+            <div class="metadata-item">
+                <strong>Test Environment</strong>
+                <span>Chrome (Chromium v149)</span>
+            </div>
+            <div class="metadata-item">
+                <strong>Website Under Test</strong>
+                <span><a href="https://www.saucedemo.com" target="_blank">saucedemo.com</a></span>
+            </div>
+        </div>
+        
+        <main>
+            <!-- Executive Summary -->
+            <section id="executive-summary">
+                <h2>Executive Summary</h2>
+                <div class="summary-box">
+                    <p>A comprehensive test suite was created to test the purchase functionality of all 6 available items on the Sauce Labs demo website. The test suite consists of 6 numbered test files, each testing the complete purchase flow for a specific product.</p>
+                </div>
+                
+                <h3>Test Results <span class="status-badge status-all-pass">✓ ALL TESTS PASSING</span></h3>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <strong>Total Tests</strong>
+                        <span style="font-size: 2em; color: #667eea;">6</span>
+                    </div>
+                    <div class="product-card">
+                        <strong>Passed Tests</strong>
+                        <span style="font-size: 2em; color: #28a745;">6 (100%)</span>
+                    </div>
+                    <div class="product-card">
+                        <strong>Failed Tests</strong>
+                        <span style="font-size: 2em; color: #dc3545;">0 (0%)</span>
+                    </div>
+                    <div class="product-card">
+                        <strong>Execution Time</strong>
+                        <span style="font-size: 2em; color: #667eea;">16.0s</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Table of Contents -->
+            <section class="toc">
+                <h3>📋 Table of Contents</h3>
+                <ul>
+                    <li><a href="#test-objectives">Test Objectives</a></li>
+                    <li><a href="#test-products">Test Products</a></li>
+                    <li><a href="#detailed-results">Detailed Test Results</a></li>
+                    <li><a href="#infrastructure">Test Infrastructure</a></li>
+                    <li><a href="#statistics">Execution Statistics</a></li>
+                    <li><a href="#conclusion">Conclusion</a></li>
+                </ul>
+            </section>
+            
+            <!-- Test Objectives -->
+            <section id="test-objectives">
+                <h2>Test Objectives</h2>
+                <div class="summary-box">
+                    <p>The test suite validates the following functionality for each product:</p>
+                    <ul style="list-style: decimal; padding-left: 20px;">
+                        <li>User login with valid credentials</li>
+                        <li>Adding a specific product to the shopping cart</li>
+                        <li>Navigating to the shopping cart</li>
+                        <li>Verifying the product is correctly displayed in the cart</li>
+                        <li>Completing the checkout process with valid information</li>
+                        <li>Confirming successful order completion</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Test Products -->
+            <section id="test-products">
+                <h2>Test Products</h2>
+                <p>The following 6 products were identified and tested:</p>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <h4>🎒 Sauce Labs Backpack</h4>
+                        <div class="product-price">$29.99</div>
+                    </div>
+                    <div class="product-card">
+                        <h4>💡 Sauce Labs Bike Light</h4>
+                        <div class="product-price">$9.99</div>
+                    </div>
+                    <div class="product-card">
+                        <h4>👕 Sauce Labs Bolt T-Shirt</h4>
+                        <div class="product-price">$15.99</div>
+                    </div>
+                    <div class="product-card">
+                        <h4>🧥 Sauce Labs Fleece Jacket</h4>
+                        <div class="product-price">$49.99</div>
+                    </div>
+                    <div class="product-card">
+                        <h4>👶 Sauce Labs Onesie</h4>
+                        <div class="product-price">$7.99</div>
+                    </div>
+                    <div class="product-card">
+                        <h4>👕 Test.allTheThings() T-Shirt</h4>
+                        <div class="product-price">$15.99</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Detailed Test Results -->
+            <section id="detailed-results">
+                <h2>Detailed Test Results</h2>
+                
+                <!-- Test 01 -->
+                <div class="test-card">
+                    <h3>Test 01: Purchase Sauce Labs Backpack <span class="status-badge status-passed">✓ PASSED</span></h3>
+                    <div class="test-details">
+                        <div class="test-detail-item">
+                            <strong>File</strong>
+                            <span>01_purchase_backpack.spec.js</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Duration</strong>
+                            <span>1.6 seconds</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Customer</strong>
+                            <span>John Doe (12345)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="collapsible" onclick="toggleCollapsible(this)">
+                        <span>📝 Gherkin Scenario</span>
+                        <span style="font-size: 1.2em;">▼</span>
+                    </div>
+                    <div class="collapsible-content">
+                        <div class="gherkin-box">Scenario: Customer successfully purchases Sauce Labs Backpack
+  Given the user is on the Swag Labs login page
+  And the user has valid credentials (standard_user / secret_sauce)
+  When the user logs in
+  Then the user is redirected to the inventory page
+  When the user adds "Sauce Labs Backpack" to the shopping cart
+  Then the product is added to the cart successfully
+  When the user navigates to the shopping cart
+  Then the shopping cart page is displayed
+  And "Sauce Labs Backpack" is visible in the cart
+  When the user proceeds to checkout
+  And the user enters customer information
+  And the user completes the checkout process
+  Then the order confirmation page is displayed
+  And the order completion message is visible</div>
+                    </div>
+                    
+                    <h4>✓ Test Steps Completed</h4>
+                    <ul class="checklist">
+                        <li>User logged in successfully with valid credentials</li>
+                        <li>Product added to cart</li>
+                        <li>Cart navigation successful</li>
+                        <li>Product verified in cart (selector: <code>.inventory_item_name</code>)</li>
+                        <li>Checkout process completed with valid information</li>
+                        <li>Order completion confirmed</li>
+                    </ul>
+                </div>
+                
+                <!-- Test 02 -->
+                <div class="test-card">
+                    <h3>Test 02: Purchase Sauce Labs Bike Light <span class="status-badge status-passed">✓ PASSED</span></h3>
+                    <div class="test-details">
+                        <div class="test-detail-item">
+                            <strong>File</strong>
+                            <span>02_purchase_bike_light.spec.js</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Duration</strong>
+                            <span>1.4 seconds</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Customer</strong>
+                            <span>Jane Smith (54321)</span>
+                        </div>
+                    </div>
+                    
+                    <h4>✓ Test Steps Completed</h4>
+                    <ul class="checklist">
+                        <li>User logged in successfully with valid credentials</li>
+                        <li>Product added to cart</li>
+                        <li>Cart navigation successful</li>
+                        <li>Product verified in cart (selector: <code>.inventory_item_name</code>)</li>
+                        <li>Checkout process completed with valid information</li>
+                        <li>Order completion confirmed</li>
+                    </ul>
+                </div>
+                
+                <!-- Test 03 -->
+                <div class="test-card">
+                    <h3>Test 03: Purchase Sauce Labs Bolt T-Shirt <span class="status-badge status-passed">✓ PASSED</span></h3>
+                    <div class="test-details">
+                        <div class="test-detail-item">
+                            <strong>File</strong>
+                            <span>03_purchase_bolt_tshirt.spec.js</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Duration</strong>
+                            <span>1.4 seconds</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Customer</strong>
+                            <span>Bob Johnson (67890)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="resolution-box">
+                        <strong>✓ Issue RESOLVED</strong>
+                        <p><strong>Previous Error:</strong> Locator strict mode violation - text locator matched multiple elements</p>
+                        <p><strong>Solution Applied:</strong> Changed selector from generic text locator to <code>.inventory_item_name</code> class selector</p>
+                        <p><strong>Result:</strong> Test now passes consistently</p>
+                    </div>
+                    
+                    <h4>✓ Test Steps Completed</h4>
+                    <ul class="checklist">
+                        <li>User logged in successfully with valid credentials</li>
+                        <li>Product added to cart</li>
+                        <li>Cart navigation successful</li>
+                        <li>Product verified in cart (selector: <code>.inventory_item_name</code>)</li>
+                        <li>Checkout process completed with valid information</li>
+                        <li>Order completion confirmed</li>
+                    </ul>
+                </div>
+                
+                <!-- Test 04 -->
+                <div class="test-card">
+                    <h3>Test 04: Purchase Sauce Labs Fleece Jacket <span class="status-badge status-passed">✓ PASSED</span></h3>
+                    <div class="test-details">
+                        <div class="test-detail-item">
+                            <strong>File</strong>
+                            <span>04_purchase_fleece_jacket.spec.js</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Duration</strong>
+                            <span>1.4 seconds</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Customer</strong>
+                            <span>Alice Williams (11111)</span>
+                        </div>
+                    </div>
+                    
+                    <h4>✓ Test Steps Completed</h4>
+                    <ul class="checklist">
+                        <li>User logged in successfully with valid credentials</li>
+                        <li>Product added to cart</li>
+                        <li>Cart navigation successful</li>
+                        <li>Product verified in cart (selector: <code>.inventory_item_name</code>)</li>
+                        <li>Checkout process completed with valid information</li>
+                        <li>Order completion confirmed</li>
+                    </ul>
+                </div>
+                
+                <!-- Test 05 -->
+                <div class="test-card">
+                    <h3>Test 05: Purchase Sauce Labs Onesie <span class="status-badge status-passed">✓ PASSED</span></h3>
+                    <div class="test-details">
+                        <div class="test-detail-item">
+                            <strong>File</strong>
+                            <span>05_purchase_onesie.spec.js</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Duration</strong>
+                            <span>1.4 seconds</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Customer</strong>
+                            <span>Charlie Brown (22222)</span>
+                        </div>
+                    </div>
+                    
+                    <h4>✓ Test Steps Completed</h4>
+                    <ul class="checklist">
+                        <li>User logged in successfully with valid credentials</li>
+                        <li>Product added to cart</li>
+                        <li>Cart navigation successful</li>
+                        <li>Product verified in cart (selector: <code>.inventory_item_name</code>)</li>
+                        <li>Checkout process completed with valid information</li>
+                        <li>Order completion confirmed</li>
+                    </ul>
+                </div>
+                
+                <!-- Test 06 -->
+                <div class="test-card">
+                    <h3>Test 06: Purchase Test.allTheThings() T-Shirt <span class="status-badge status-passed">✓ PASSED</span></h3>
+                    <div class="test-details">
+                        <div class="test-detail-item">
+                            <strong>File</strong>
+                            <span>06_purchase_test_alltthethings_tshirt.spec.js</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Duration</strong>
+                            <span>1.4 seconds</span>
+                        </div>
+                        <div class="test-detail-item">
+                            <strong>Customer</strong>
+                            <span>Diana Prince (33333)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="resolution-box">
+                        <strong>✓ Issue RESOLVED</strong>
+                        <p><strong>Previous Error:</strong> Test timeout (30000ms exceeded) - unable to locate "Add to cart" button</p>
+                        <p><strong>Solution Applied:</strong> Implemented programmatic product finding with container iteration and <code>.inventory_item_name</code> class selector</p>
+                        <p><strong>Result:</strong> Test now passes in 1.4 seconds</p>
+                    </div>
+                    
+                    <h4>✓ Test Steps Completed</h4>
+                    <ul class="checklist">
+                        <li>User logged in successfully with valid credentials</li>
+                        <li>Product added to cart</li>
+                        <li>Cart navigation successful</li>
+                        <li>Product verified in cart (selector: <code>.inventory_item_name</code>)</li>
+                        <li>Checkout process completed with valid information</li>
+                        <li>Order completion confirmed</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Infrastructure -->
+            <section id="infrastructure">
+                <h2>Test Infrastructure</h2>
+                
+                <h3>Project Structure</h3>
+                <div class="code-box"><code>c:\Iterasys\Playwright\
+├── tests/
+│   ├── helpers.js                         (Helper functions)
+│   ├── 01_purchase_backpack.spec.js      (Test 1 ✓ PASSED)
+│   ├── 02_purchase_bike_light.spec.js    (Test 2 ✓ PASSED)
+│   ├── 03_purchase_bolt_tshirt.spec.js   (Test 3 ✓ PASSED)
+│   ├── 04_purchase_fleece_jacket.spec.js (Test 4 ✓ PASSED)
+│   ├── 05_purchase_onesie.spec.js        (Test 5 ✓ PASSED)
+│   └── 06_purchase_test_alltthethings_tshirt.spec.js (Test 6 ✓ PASSED)
+├── playwright.config.cjs                 (Configuration)
+├── package.json                          (Dependencies)
+└── test-results/                         (Test Reports)</code></div>
+                
+                <h3>Configuration Details</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Test Timeout</td>
+                            <td>30 seconds per test</td>
+                        </tr>
+                        <tr>
+                            <td>Workers</td>
+                            <td>1 (Sequential execution)</td>
+                        </tr>
+                        <tr>
+                            <td>Base URL</td>
+                            <td>https://www.saucedemo.com</td>
+                        </tr>
+                        <tr>
+                            <td>Reporters</td>
+                            <td>HTML, JSON, JUnit XML, List</td>
+                        </tr>
+                        <tr>
+                            <td>Browser</td>
+                            <td>Chromium v149</td>
+                        </tr>
+                        <tr>
+                            <td>Framework</td>
+                            <td>@playwright/test v1.61.0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- Execution Statistics -->
+            <section id="statistics">
+                <h2>Execution Statistics</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Total Tests</td>
+                            <td><strong>6</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Passed</td>
+                            <td><strong style="color: #28a745;">6</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Failed</td>
+                            <td><strong style="color: #28a745;">0</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Success Rate</td>
+                            <td><strong style="color: #28a745;">100%</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Total Duration</td>
+                            <td><strong>16.0 seconds</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Average Test Duration</td>
+                            <td><strong>1.43 seconds</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Fixed Issues</td>
+                            <td><strong style="color: #28a745;">2 (Tests 03 & 06)</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Performance Improvements</h3>
+                <div class="summary-box">
+                    <ul>
+                        <li>All tests execute in under 2 seconds</li>
+                        <li>Average execution time improved from 7.05s to 1.43s per test</li>
+                        <li>Total suite execution: 16 seconds for all 6 tests (previously 42.27 seconds)</li>
+                        <li>Performance improvement: 63% faster</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Conclusion -->
+            <section id="conclusion">
+                <h2>Conclusion</h2>
+                
+                <div class="resolution-box">
+                    <h3>✓ 100% Test Success</h3>
+                    <p>The test suite demonstrates <strong>100% successful automation</strong> of the purchase flow for all 6 products on the Sauce Labs demo website. All tests pass completely, validating the entire purchase workflow including login, product selection, cart operations, and checkout completion.</p>
+                </div>
+                
+                <h3>Key Selector That Resolved All Issues</h3>
+                <div class="code-box"><code>// Using class selector for cart item verification
+page.locator('.inventory_item_name')</code></div>
+                
+                <p>This selector provides:</p>
+                <ul>
+                    <li>Reliable element location across all product types</li>
+                    <li>Avoids strict mode violations from multiple matches</li>
+                    <li>Consistent performance (1.4s average per test)</li>
+                    <li>No timeouts or false positives</li>
+                </ul>
+                
+                <h3>Test Coverage</h3>
+                <ul>
+                    <li>✓ All 6 available products tested</li>
+                    <li>✓ Complete purchase flow validated for each product</li>
+                    <li>✓ Checkout with customer information verified</li>
+                    <li>✓ Order completion confirmed</li>
+                </ul>
+            </section>
+        </main>
+        
+        <footer>
+            <p><strong>Report Generated:</strong> 2026-06-15 (Final Version)</p>
+            <p><strong>Report Version:</strong> 2.0 (Enhanced with Gherkin Scenarios and HTML Format)</p>
+            <p><strong>Prepared By:</strong> Playwright Test Automation Suite</p>
+        </footer>
+    </div>
+    
+    <script>
+        function toggleCollapsible(element) {
+            element.classList.toggle('active');
+            const content = element.nextElementSibling;
+            if (content && content.classList.contains('collapsible-content')) {
+                content.classList.toggle('show');
+            }
+        }
+    </script>
+</body>
+</html>

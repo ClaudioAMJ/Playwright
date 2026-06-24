@@ -1,0 +1,75 @@
+<testsuites id="" name="" tests="7" failures="1" skipped="0" errors="0" time="15.971134">
+<testsuite name="01_purchase_backpack.spec.js" timestamp="2026-06-15T19:46:48.436Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.554" errors="0">
+<testcase name="Purchase Sauce Labs Backpack" classname="01_purchase_backpack.spec.js" time="1.554">
+</testcase>
+</testsuite>
+<testsuite name="02_purchase_bike_light.spec.js" timestamp="2026-06-15T19:46:48.436Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.436" errors="0">
+<testcase name="Purchase Sauce Labs Bike Light" classname="02_purchase_bike_light.spec.js" time="1.436">
+</testcase>
+</testsuite>
+<testsuite name="03_purchase_bolt_tshirt.spec.js" timestamp="2026-06-15T19:46:48.436Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.383" errors="0">
+<testcase name="Purchase Sauce Labs Bolt T-Shirt" classname="03_purchase_bolt_tshirt.spec.js" time="1.383">
+</testcase>
+</testsuite>
+<testsuite name="04_purchase_fleece_jacket.spec.js" timestamp="2026-06-15T19:46:48.436Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.411" errors="0">
+<testcase name="Purchase Sauce Labs Fleece Jacket" classname="04_purchase_fleece_jacket.spec.js" time="1.411">
+</testcase>
+</testsuite>
+<testsuite name="05_purchase_onesie.spec.js" timestamp="2026-06-15T19:46:48.436Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.426" errors="0">
+<testcase name="Purchase Sauce Labs Onesie" classname="05_purchase_onesie.spec.js" time="1.426">
+</testcase>
+</testsuite>
+<testsuite name="06_purchase_test_alltthethings_tshirt.spec.js" timestamp="2026-06-15T19:46:48.436Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.395" errors="0">
+<testcase name="Purchase Test.allTheThings() T-Shirt (Red)" classname="06_purchase_test_alltthethings_tshirt.spec.js" time="1.395">
+</testcase>
+</testsuite>
+<testsuite name="debug.spec.js" timestamp="2026-06-15T19:46:48.436Z" hostname="chromium" tests="1" failures="1" skipped="0" time="6.245" errors="0">
+<testcase name="Debug - Simple Purchase Flow" classname="debug.spec.js" time="6.245">
+<system-out>
+<![CDATA[Found 6 items
+Item 0: Sauce Labs Backpack
+Item 1: Sauce Labs Bike Light
+Item 2: Sauce Labs Bolt T-Shirt
+Item 3: Sauce Labs Fleece Jacket
+Item 4: Sauce Labs Onesie
+Item 5: Test.allTheThings() T-Shirt (Red)
+Cart has 0 items
+
+[[ATTACHMENT|debug-Debug---Simple-Purchase-Flow-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|debug-Debug---Simple-Purchase-Flow-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toContainText(expected) failed" type="expect.toContainText">
+<![CDATA[  [chromium] › debug.spec.js:3:1 › Debug - Simple Purchase Flow ────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-test="cart-item"]')
+    Expected substring: "Backpack"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('[data-test="cart-item"]')
+
+
+      32 |   
+      33 |   // Simple assertion
+    > 34 |   await expect(page.locator('[data-test="cart-item"]')).toContainText('Backpack');
+         |                                                         ^
+      35 | });
+      36 |
+        at C:\Iterasys\Playwright\tests\debug.spec.js:34:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\debug-Debug---Simple-Purchase-Flow-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\debug-Debug---Simple-Purchase-Flow-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>
